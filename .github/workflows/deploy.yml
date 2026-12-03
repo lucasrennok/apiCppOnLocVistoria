@@ -29,7 +29,11 @@ jobs:
           script: |
             set -e
             cd ${{ secrets.VPS_APP_DIR || '~/app' }}
-            git pull --ff-only
+            # Espelha exatamente o GitHub (sobrevive a reescrita de histórico /
+            # force-push, ao contrário de "git pull --ff-only"). Não usa
+            # "git clean", para preservar o .env da VPS, que não é versionado.
+            git fetch origin --prune
+            git reset --hard "origin/${{ github.ref_name }}"
             docker compose down
             docker compose up --build -d
             docker compose ps
