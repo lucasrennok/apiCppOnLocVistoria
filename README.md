@@ -2,11 +2,21 @@
 
 Implementa o contrato de `API-MOCK.md`.
 
+## Projeto relacionado
+
+Esta é a **API** do sistema de vistoria da On.loc. O front-end (Angular) fica em
+outro repositório: **[OnLocVistoria](https://github.com/lucasrennok/OnLocVistoria)**.
+
+Para ligar os dois localmente: suba a API (abaixo) e, no `.env` do front, use
+`API_BASE=http://localhost:8080/api` e `ENABLE_API_MOCKS=false`. O CORS da API
+já libera `http://localhost:4200` (variável `CORS_ALLOW_ORIGIN`).
+
 ## Subir
     cp .env.example .env
     # preencha JWT_SECRET (openssl rand -hex 32) e SEED_DEFAULT_PASSWORD (só dev)
     docker compose up --build                         # API + MySQL
-docker compose --profile storage up --build       # + storage de fotos (RustFS)
+    docker compose --profile storage up --build       # + storage de fotos (RustFS)
+
 O 1º build demora (compila o Drogon). API em http://localhost:8080; storage em :9000 (console :9001).
 
 ## Login de teste (com SEED_DEFAULT_PASSWORD definido)
@@ -55,8 +65,10 @@ A análise estática de segurança (SAST) roda no workflow `.github/workflows/se
 
 ## Deploy (VPS)
 
-O workflow `.github/workflows/deploy.yml` faz, via SSH na VPS, `git pull` + `docker compose down` +
-`docker compose up --build -d` (reinicie o serviço).
+O workflow `.github/workflows/deploy.yml` roda a cada push na `master` (ou manualmente) e, via SSH
+na VPS, atualiza o código com `git fetch` + `git reset --hard origin/<branch>` (funciona mesmo depois
+de reescrita de histórico e preserva o `.env`, que não é versionado) e reinicia com
+`docker compose down` + `docker compose up --build -d`.
 
 Configure os secrets em **Settings → Secrets and variables → Actions**:
 
