@@ -1,0 +1,10 @@
+# Valores de teste (falsos) usados nos testes e no CI; não são segredos reais.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "segredos ficticios dos testes"
+regexes = [
+  '''0123456789abcdef0123456789abcdef''',
+  '''outro-segredo-0123456789abcdef''',
+]
