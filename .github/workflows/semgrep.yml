@@ -28,7 +28,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       # 1) Varredura completa (regras padrão da linguagem + detecção de segredos).
       #    Gera relatório SARIF. Não bloqueia a esteira: as descobertas vão
@@ -46,7 +46,7 @@ jobs:
       # 2) Publica o relatório no GitHub Code scanning.
       - name: Publicar resultados no Code scanning
         if: always()
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@107d1bed955603d0450c957e04541fd3660ec063 # v3
         with:
           sarif_file: semgrep.sarif
 
